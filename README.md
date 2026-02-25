@@ -1,25 +1,27 @@
 # Design Council
 
-> A Claude Code skill that summons 6 design legends to debate your UI and produce an actionable design PRD.
+> A Claude Code skill that summons 3 design legends to wage total war over your UI — and from the wreckage, produce an actionable design PRD.
 
 ---
 
 ## What it does
 
-**Design Council** convenes a panel of 6 legendary designers and strategists who analyze your project, debate each other fiercely, and produce a complete UI/UX Design PRD as a Markdown file in your project.
+**Design Council** convenes a panel of 3 legendary designers who analyze your project, fight each other viciously over the right approach, and produce a complete UI/UX Design PRD as a Markdown file in your project.
 
 The council members are:
 
-| Expert | Role | Core tension |
+| Expert | Role | Obsession |
 |---|---|---|
-| 🧠 **Don Norman** | The Cognitive Scientist | Usability and mental models |
-| 🎨 **Jony Ive** | The Minimalist Aesthete | Beauty and simplicity |
-| 📊 **Jakob Nielsen** | The Usability Analyst | Heuristics and evidence |
-| 🔧 **Matías Duarte** | The Systems Architect | Scalability and design systems |
-| 💥 **Steve Jobs** | The Ruthless Visionary | Radical simplification |
-| 💰 **Russell Brunson** | The Conversion Strategist | Funnels, CTAs, and ROI |
+| 🧠 **Don Norman** | The Cognitive Scientist | Usability, mental models, affordances |
+| 🎨 **Jony Ive** | The Minimalist Aesthete | Beauty, simplicity, emotional design |
+| 💥 **Steve Jobs** | The Ruthless Visionary | Radical simplification, product intuition |
 
-Their disagreements are the engine. Norman vs Brunson on dark patterns. Ive vs Duarte on aesthetics vs systems. Jobs vs Nielsen on intuition vs data. From the conflict, the best ideas emerge.
+Their disagreements are the engine:
+- **Norman vs Jobs** — Scientific rigor vs "I know it because I feel it"
+- **Ive vs Norman** — Aesthetic purity vs cognitive comprehension
+- **Jobs vs Ive** — Rare but explosive disagreements on vision vs execution
+
+They interrupt each other, misquote each other on purpose, form alliances and break them, and have hidden agendas that surface during the debate. The best ideas emerge from the war.
 
 ---
 
@@ -27,9 +29,9 @@ Their disagreements are the engine. Norman vs Brunson on dark patterns. Ive vs D
 
 The skill runs in 4 phases:
 
-1. **Analysis** — Each expert independently reviews your project and shares their initial take
-2. **Debate** — 5 thematic rounds covering navigation, layout, interaction, components, and conversion
-3. **Synthesis** — Consensus points, best ideas, and valuable disagreements (presented as A/B options for you to decide)
+1. **Analysis** — Each expert independently reviews your project (reads actual code, README, components)
+2. **War** — Thematic rounds covering navigation, layout, interaction, and components. They fight until genuine consensus or maximum 5 rounds
+3. **Verdict** — Each expert declares their conclusion and what they had to swallow to get there
 4. **PRD** — A complete `DESIGN-COUNCIL-PRD.md` file is saved to your project root
 
 ---
@@ -46,7 +48,7 @@ cp -r design-council/ .claude/skills/design-council/
 cp -r design-council/ ~/.claude/skills/design-council/
 ```
 
-### skills.sh (coming soon)
+### skills.sh
 ```bash
 npx skills add [your-username]/design-council
 ```
@@ -85,19 +87,9 @@ The generated `DESIGN-COUNCIL-PRD.md` includes:
 - Visual design (palette, typography, grid)
 - Key components and design system recommendations
 - User flows (happy path, secondary, error states)
-- Conversion and engagement strategy
 - Technical recommendations (framework, responsive, WCAG, performance)
 - Council disagreements as A/B options
 - Prioritized next steps
-
----
-
-## What it does NOT trigger on
-
-- "Fix this CSS bug" — that's code, not design
-- "Write tests for my component" — that's testing
-- "Optimize my app performance" — that's engineering
-- "Make a logo for my company" — that's branding
 
 ---
 
@@ -108,8 +100,8 @@ design-council/
 ├── SKILL.md                    # Main skill file (instructions for Claude)
 ├── references/
 │   └── expert-profiles.md      # Full personality profiles for each expert
-├── README.md                   # This file
-└── LICENSE                     # Apache 2.0
+├── README.md
+└── LICENSE
 ```
 
 ---
