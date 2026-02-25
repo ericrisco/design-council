@@ -50,7 +50,7 @@ cp -r design-council/ ~/.claude/skills/design-council/
 
 ### skills.sh
 ```bash
-npx skills add [your-username]/design-council
+npx skills add ericrisco/design-council
 ```
 
 ---
